@@ -1,0 +1,55 @@
+name: 바드리 요청 접수
+
+# 회의실에서 보낸 요청(이슈)을 state.json에 접수합니다.
+# 대시보드는 이 파일을 폴링해서 요청 기록에 보여 줍니다.
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: request-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      contains(github.event.issue.title, '바드리') ||
+      contains(github.event.issue.body || '', 'Sunhyeong HQ')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: state.json에 요청 기록
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_EVENT: ${{ github.event.action }}
+        run: python3 .github/scripts/sync_request.py
+
+      - name: 커밋 · 푸시
+        run: |
+          git config user.name "bardri-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "요청 접수 #${{ github.event.issue.number }}"
+          git push
+
+      - name: 이슈에 접수 알림
+        if: github.event.action == 'opened'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} \
+            --body "접수했어요. 라이브 오피스 회의실과 state.json에 올라갔습니다. 처리 결과는 요청 기록에 답글로 남길게요."
