@@ -39,10 +39,12 @@
     car: '<path d="M3.5 16.5v-3.3l2.2-4.6h12.6l2.2 4.6v3.3"/><path d="M3.5 13.2h17"/><circle cx="7.5" cy="17.6" r="1.9"/><circle cx="16.5" cy="17.6" r="1.9"/>',
     talk: '<path d="M4 5.2h16v10.3H9.4L4 19.4z"/><path d="M8 9.2h8M8 12.4h5"/>',
     tools: '<rect x="3" y="8.4" width="18" height="10.6" rx="2.2"/><path d="M9 8.4V6.2a2 2 0 012-2h2a2 2 0 012 2v2.2"/><path d="M3 13.2h18"/>',
+    spark: '<rect x="6.8" y="6.8" width="10.4" height="10.4" rx="3"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/><path d="M12 9.5l.95 2.05 2.05.95-2.05.95L12 15.5l-.95-2.05L9 12.5l2.05-.95z"/>',
     clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.8V12l3 1.8"/>',
     send: '<path d="M21 3L10.5 13.5"/><path d="M21 3l-6.6 18-3.9-7.5L3 9.6z"/>',
     copy: '<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.4"/><path d="M5.5 15.5A2 2 0 013.5 13.5v-9a1 1 0 011-1h9a2 2 0 012 2"/>',
     refresh: '<path d="M20 11a8 8 0 10-2.3 6.4"/><path d="M20 5v6h-6"/>',
+    chev: '<path d="M6 9.5l6 6 6-6"/>',
     back: '<path d="M14 6l-6 6 6 6"/>'
   };
   function icon(name, cls) {
@@ -54,10 +56,11 @@
     { id: "parenting", name: "육아실", short: "육아", icon: "bottle", pos: { x: "34%", y: "32%" }, tone: "amber" },
     { id: "game", name: "게임룸", short: "게임", icon: "pad", pos: { x: "54%", y: "17%" }, tone: "green" },
     { id: "car", name: "개러지", short: "개러지", icon: "car", pos: { x: "79%", y: "27%" }, tone: "blue" },
+    { id: "ai", name: "AI 랩", short: "AI", icon: "spark", pos: { x: "46%", y: "45%" }, tone: "violet" },
     { id: "meeting", name: "회의실", short: "회의", icon: "talk", pos: { x: "29%", y: "73%" }, tone: "ink" },
     { id: "workshop", name: "작업실", short: "작업", icon: "tools", pos: { x: "77%", y: "64%" }, tone: "green" }
   ];
-  var ROOM_IDS = ["parenting", "game", "car", "meeting", "workshop"];
+  var ROOM_IDS = ["parenting", "game", "car", "ai", "meeting", "workshop"];
 
   /* ---------- 유틸 ---------- */
   var PREFIX = "shq.v3.";
@@ -401,6 +404,34 @@
         '<button type="submit" aria-label="추가">+</button></form>' +
         "</div>";
     }
+    if (t === "inspect") {
+      var cnt = inspectItems(block).length, dn = inspectDone(block);
+      return '<div class="card insp" data-insp-block="' + room.id + ":" + index + '">' +
+        '<div class="card-h"><h2>' + esc(block.title || "현장 검수 체크리스트") + '</h2>' +
+        '<span class="sub" data-insp-count="' + room.id + ":" + index + '">' + dn + " / " + cnt + " 완료</span></div>" +
+        (block.meta ? '<p class="inspmeta">' + esc(block.meta) + "</p>" : "") +
+        '<div class="inspbar"><i data-insp-bar="' + room.id + ":" + index + '" style="width:' + (cnt ? Math.round(dn / cnt * 100) : 0) + '%"></i></div>' +
+        '<div class="inspgroups" data-insp-list="' + room.id + ":" + index + '"></div>' +
+        '<button class="insp-toggle" type="button" data-insp-toggle="' + room.id + ":" + index + '"></button>' +
+        "</div>";
+    }
+    if (t === "fold") {
+      var body = "";
+      if (block.lead) body += '<p class="foldlead">' + nl2br(block.lead) + "</p>";
+      body += (block.groups || []).map(function (g) {
+        return '<div class="foldrow"><b>' + esc(g.k) + "</b>" +
+          '<div class="fr ok"><span>무상</span><p>' + esc(g.ok || "") + "</p></div>" +
+          '<div class="fr no"><span>불가</span><p>' + esc(g.no || "") + "</p></div>" +
+          (g.tip ? '<div class="fr tip"><span>팁</span><p>' + esc(g.tip) + "</p></div>" : "") +
+          "</div>";
+      }).join("");
+      if (block.foot) body += '<p class="foldfoot">' + nl2br(block.foot) + "</p>";
+      return '<details class="card fold"' + (block.open ? " open" : "") + ">" +
+        '<summary><span class="fold-t"><h2>' + esc(block.title || "더 보기") + "</h2>" +
+        (block.sub ? "<small>" + esc(block.sub) + "</small>" : "") + "</span>" +
+        '<span class="chev">' + icon("chev") + "</span></summary>" +
+        '<div class="foldbody">' + body + "</div></details>";
+    }
     if (t === "note") {
       return '<div class="card tight"><p class="note" style="margin:0">' + nl2br(block.text || "") + "</p></div>";
     }
@@ -449,6 +480,68 @@
 
   function renderAllChecklists(room) {
     checklistBlocks(room).forEach(function (cb) { renderChecklist(room.id, cb.i); });
+  }
+
+  /* ---------- 렌더: 현장 검수 (체크하면 사라지는 목록) ---------- */
+  var inspShow = {};
+  function inspectItems(block) {
+    var out = [];
+    (block.groups || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        out.push({ id: it.id, text: it.text, how: it.how, must: !!it.must, area: g.name });
+      });
+    });
+    return out;
+  }
+  function isInspectDone(id) { return (id in overrides) ? !!overrides[id] : false; }
+  function inspectDone(block) {
+    return inspectItems(block).filter(function (it) { return isInspectDone(it.id); }).length;
+  }
+  function renderInspect(roomId, blockIndex) {
+    var room = roomById(roomId);
+    if (!room) return;
+    var block = (room.blocks || [])[blockIndex];
+    if (!block || block.type !== "inspect") return;
+    var key = roomId + ":" + blockIndex;
+    var items = inspectItems(block);
+    var total = items.length;
+    var done = inspectDone(block);
+    var show = !!inspShow[key];
+    var list = $('[data-insp-list="' + key + '"]');
+    if (!list) return;
+    var html = "";
+    (block.groups || []).forEach(function (g) {
+      var all = g.items || [];
+      var rest = all.filter(function (it) { return show || !isInspectDone(it.id); });
+      if (!rest.length) return;
+      var gdone = all.filter(function (it) { return isInspectDone(it.id); }).length;
+      html += '<div class="insp-group"><div class="insp-g"><b>' + esc(g.name) + "</b>" +
+        (show ? "<span>" + gdone + "/" + all.length + "</span>" : "") + "</div>" +
+        rest.map(function (it) {
+          var d = isInspectDone(it.id);
+          return '<button class="insp-item' + (d ? " done" : "") + '" type="button" data-icheck="' + esc(it.id) +
+            '" data-room="' + esc(roomId) + '" data-block="' + blockIndex + '">' +
+            '<span class="box">' + (d ? '<svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.2 2.2 4.6-4.8"/></svg>' : "") + "</span>" +
+            '<span class="tx"><b>' + esc(it.text) + (it.must ? '<em class="must">필수</em>' : '<em class="opt">권장</em>') + "</b>" +
+            (it.how ? "<small>" + esc(it.how) + "</small>" : "") + "</span></button>";
+        }).join("") + "</div>";
+    });
+    if (!html) {
+      html = '<p class="inspdone">🎉 ' + total + "개 항목을 모두 확인했어요. 시공 전 촬영만 잊지 마세요!</p>";
+    }
+    list.innerHTML = html;
+    var counter = $('[data-insp-count="' + key + '"]');
+    if (counter) counter.textContent = done + " / " + total + " 완료";
+    var bar = $('[data-insp-bar="' + key + '"]');
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+    var tg = $('[data-insp-toggle="' + key + '"]');
+    if (tg) {
+      tg.textContent = show ? "완료 항목 숨기기" : (done ? "완료 항목 보기 (" + done + ")" : "완료 항목 보기");
+      tg.style.display = (done || show) ? "inline-flex" : "none";
+    }
+  }
+  function renderAllInspects(room) {
+    (room.blocks || []).forEach(function (b, i) { if (b.type === "inspect") renderInspect(room.id, i); });
   }
 
   /* ---------- 렌더: 요청(회의실) ---------- */
@@ -555,6 +648,7 @@
     }).join("");
     (S.data.rooms || []).forEach(function (r) {
       renderAllChecklists(r);
+      renderAllInspects(r);
       if (r.id === "meeting") {
         renderComposer();
         renderRequests();
@@ -572,7 +666,8 @@
             "뉴본세트 그레이 vs 당근 중고로 정리해줘",
             "모델 Y 인도 당일 준비물 정리해줘",
             "대전 유성구 보조금 확인해줘",
-            "육아 SNS 첫 글 초안 잡아줘"
+            "육아 SNS 첫 글 초안 잡아줘",
+            "AI 랩에서 더 자동화할 일 찾아줘"
           ];
           qr.innerHTML = quick.map(function (q) { return '<button class="qchip" type="button" data-fill="' + esc(q) + '">' + esc(q) + "</button>"; }).join("");
         }
@@ -673,6 +768,22 @@
         ta.value = fill.getAttribute("data-fill");
         draft = ta.value; save("draft", draft);
         ta.focus();
+        return;
+      }
+      var ic = e.target.closest("[data-icheck]");
+      if (ic) {
+        overrides[ic.getAttribute("data-icheck")] = !ic.classList.contains("done");
+        saveOverrides();
+        renderInspect(ic.getAttribute("data-room"), parseInt(ic.getAttribute("data-block"), 10));
+        var ir = roomById(ic.getAttribute("data-room"));
+        if (ir) updateRoomChrome(ir);
+        return;
+      }
+      var itg = e.target.closest("[data-insp-toggle]");
+      if (itg) {
+        var tkey = itg.getAttribute("data-insp-toggle");
+        inspShow[tkey] = !inspShow[tkey];
+        renderInspect(tkey.split(":")[0], parseInt(tkey.split(":")[1], 10));
         return;
       }
       if (e.target.closest("#retryBtn")) { sync(true); return; }
