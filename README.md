@@ -1,7 +1,7 @@
 # Sunhyeong HQ · 라이브 오피스
 
 이순형 님의 개인 웹 비서실. GitHub Pages에 올리면 폰·PC 브라우저에서 바로 열리는 한 장짜리 사무실입니다.
-육아실 · 게임룸 · 개러지 · 회의실 · 작업실, 다섯 공간이 아이소메트릭 한 층에 펼쳐져 있고,
+육아실 · 게임룸 · 개러지 · AI 랩 · 회의실 · 작업실, 여섯 공간이 아이소메트릭 한 층에 펼쳐져 있고,
 바드리가 `state.json` 한 파일을 고쳐 올리면 다음 동기화에 화면이 그대로 따라옵니다.
 
 ```
@@ -9,7 +9,7 @@ index.html                     화면 (한 장)
 state.json                     모든 내용 · 바드리가 이 파일을 고칩니다
 assets/app.css, app.js         스타일 · 동작 (설정은 app.js 맨 위 CONFIG)
 assets/office-iso.webp         아이소메트릭 오피스 이미지 (홈 지도)
-assets/rooms/*.webp            방마다의 배너 이미지 (parenting·game·car·meeting·workshop)
+assets/rooms/*.webp            방마다의 배너 이미지 (parenting·game·car·ai·meeting·workshop)
 .github/workflows/request-sync.yml   회의실 요청(이슈) → state.json 접수
 .github/scripts/sync-request.mjs     위 워크플로가 쓰는 스크립트
 .nojekyll                      Pages가 파일을 그대로 서빙하도록
