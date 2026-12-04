@@ -1052,8 +1052,20 @@
       "tag": "바드리와 요청 · 결정",
       "status": "대기",
       "tone": "ink",
-      "summary": "정하지 않은 것 7가지 · 바드리에게 맡길 일을 적어 두는 자리",
+      "summary": "지통실 문의함 연결 · 정하지 않은 것 7가지 · 바드리에게 맡길 일을 적어 두는 자리",
       "blocks": [
+        {
+          "type": "links",
+          "title": "바로가기",
+          "items": [
+            {
+              "title": "📡 지통실 — AI 협업 문의함",
+              "v": "노션 · Sunhyeong HQ",
+              "sub": "비공개 문의 · 다중 AI 협업 답변 공간, 클클·다른 AI 공동 확인",
+              "url": "https://app.notion.com/p/AI-42c128c64bfd81ac9087df0804374fde"
+            }
+          ]
+        },
         {
           "type": "rows",
           "title": "아직 정하지 않은 것",

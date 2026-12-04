@@ -432,6 +432,17 @@
         '<span class="chev">' + icon("chev") + "</span></summary>" +
         '<div class="foldbody">' + body + "</div></details>";
     }
+    if (t === "links") {
+      return '<div class="card">' + head + '<div class="rows">' + (block.items || []).map(function (l) {
+        var href = /^https?:\/\//i.test(l.url || "") ? l.url : "";
+        var inner = '<span class="k">' + esc(l.title || "") + "</span>" +
+          (l.v ? '<span class="v">' + esc(l.v) + "</span>" : "") +
+          (l.sub ? '<small class="s">' + esc(l.sub) + "</small>" : "");
+        return href
+          ? '<a class="row link" href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + "</a>"
+          : '<div class="row">' + inner + "</div>";
+      }).join("") + "</div></div>";
+    }
     if (t === "note") {
       return '<div class="card tight"><p class="note" style="margin:0">' + nl2br(block.text || "") + "</p></div>";
     }
