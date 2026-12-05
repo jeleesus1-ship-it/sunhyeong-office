@@ -119,15 +119,17 @@
   .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
   .bar-in{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#1f5eff,#39a0ff);transition:width .3s cubic-bezier(.4,0,.2,1)}
   .bar-in.full{background:linear-gradient(90deg,#067647,#25b57a)}
-  .filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
-  .filters::-webkit-scrollbar{display:none}
+  .filters{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 10px;
+  }
   .chip{
-    -webkit-appearance:none;appearance:none;font:inherit;font-size:13px;font-weight:650;
-    white-space:nowrap;border-radius:99px;padding:7px 13px;cursor:pointer;
+    -webkit-appearance:none;appearance:none;font:inherit;font-size:12.5px;font-weight:650;
+    white-space:nowrap;border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;
     border:1px solid var(--line);background:var(--card);color:var(--ink2);
     transition:background .15s ease,color .15s ease,border-color .15s ease;
+    overflow:hidden;text-overflow:ellipsis;
   }
-  .chip .n{font-variant-numeric:tabular-nums;color:var(--ink3);font-weight:600;margin-left:4px}
+  .chip .n{font-variant-numeric:tabular-nums;color:var(--ink3);font-weight:700;margin-left:3px;font-size:11.5px}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .chip[aria-pressed="true"] .n{color:inherit;opacity:.65}
 
@@ -321,7 +323,7 @@
       <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n" data-count="all">24</span></button>
       <button class="chip" type="button" data-filter="must" aria-pressed="false">필수만 <span class="n" data-count="must">17</span></button>
       <button class="chip" type="button" data-filter="rec" aria-pressed="false">권장만 <span class="n" data-count="rec">7</span></button>
-      <button class="chip" type="button" data-filter="todo" aria-pressed="false">남은 항목만 <span class="n" data-count="todo">24</span></button>
+      <button class="chip" type="button" data-filter="todo" aria-pressed="false">남은 항목 <span class="n" data-count="todo">24</span></button>
     </div>
   </div>
 
