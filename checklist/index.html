@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="color-scheme" content="light dark">
+<title>모델 Y 주니퍼 출고 검수 체크리스트 · 24항목</title>
+<meta name="description" content="테슬라 모델 Y (주니퍼) 출고 현장 검수 24항목 — 필수 17 · 권장 7. 인도 당일 초기 결함 접수 수칙과 무상 수리 판정 기준까지 한 페이지에.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모델 Y 주니퍼 출고 검수 체크리스트 · 24항목">
+<meta property="og:description" content="출고 현장에서 하나씩 — 필수 17 · 권장 7 · 초기 결함 접수 수칙 &amp; 판정 기준">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E%3Cpath d='M18 22h28M32 22v22' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --ink:#12151a;
+    --ink2:#565d68;
+    --ink3:#868d99;
+    --line:#e4e7ec;
+    --line2:#eef0f4;
+    --accent:#1f5eff;
+    --must:#d92d20;
+    --must-bg:#fef3f2;
+    --rec:#4a5568;
+    --rec-bg:#eef1f5;
+    --ok:#067647;
+    --ok-bg:#ecfdf3;
+    --no:#b42318;
+    --no-bg:#fef3f2;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -14px rgba(16,24,40,.28);
+    --bg-s:rgba(244,245,247,.9);
+    --focus:rgba(31,94,255,.38);
+    --r:16px;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1014;
+      --card:#151a20;
+      --ink:#eef1f5;
+      --ink2:#a9b1bd;
+      --ink3:#7c8593;
+      --line:#252c35;
+      --line2:#1e242c;
+      --accent:#6d9bff;
+      --must:#ff8b80;
+      --must-bg:#331b1a;
+      --rec:#b8c0cc;
+      --rec-bg:#232a33;
+      --ok:#5dd6a0;
+      --ok-bg:#12291f;
+      --no:#ff9a8f;
+      --no-bg:#331b1a;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.7);
+      --bg-s:rgba(13,16,20,.9);
+      --focus:rgba(109,155,255,.45);
+    }
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + var(--safe-b));
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  .hero{padding:26px 0 14px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .kicker::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
+  h1{font-size:26px;line-height:1.24;letter-spacing:-.02em;margin:10px 0 8px;font-weight:800}
+  h1 .thin{display:block;font-size:16px;font-weight:600;color:var(--ink2);letter-spacing:0;margin-top:6px}
+  .meta{font-size:13.5px;color:var(--ink2);margin:0}
+  .meta .dot{color:var(--ink3);margin:0 5px}
+  .hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .btn{
+    -webkit-appearance:none;appearance:none;
+    font:inherit;font-size:14px;font-weight:650;
+    border-radius:11px;padding:10px 15px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);
+    display:inline-flex;align-items:center;gap:7px;
+    cursor:pointer;transition:transform .12s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{border-color:#cfd5de}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  @media (prefers-color-scheme: dark){.btn.primary{background:#eef1f5;border-color:#eef1f5;color:#12151a}}
+  .btn svg{width:16px;height:16px;flex:0 0 auto}
+
+  /* ---------- sticky progress + filters ---------- */
+  .sticky{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-s);
+    -webkit-backdrop-filter:saturate(1.6) blur(14px);
+    backdrop-filter:saturate(1.6) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .sticky.stuck{border-bottom-color:var(--line)}
+  .prog{padding:10px 0 8px}
+  .prog-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .prog-num{font-size:15px;font-weight:750;letter-spacing:-.01em}
+  .prog-num b{font-variant-numeric:tabular-nums}
+  .prog-num .of{color:var(--ink3);font-weight:600}
+  .prog-split{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar-in{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#1f5eff,#39a0ff);transition:width .3s cubic-bezier(.4,0,.2,1)}
+  .bar-in.full{background:linear-gradient(90deg,#067647,#25b57a)}
+  .filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    -webkit-appearance:none;appearance:none;font:inherit;font-size:13px;font-weight:650;
+    white-space:nowrap;border-radius:99px;padding:7px 13px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip .n{font-variant-numeric:tabular-nums;color:var(--ink3);font-weight:600;margin-left:4px}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .chip[aria-pressed="true"] .n{color:inherit;opacity:.65}
+
+  /* ---------- groups ---------- */
+  main{padding-top:14px}
+  .group{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;
+  }
+  .group[hidden]{display:none}
+  .ghead{
+    display:flex;align-items:center;gap:10px;width:100%;
+    -webkit-appearance:none;appearance:none;background:none;border:0;
+    font:inherit;color:inherit;text-align:left;cursor:pointer;
+    padding:15px 16px;
+  }
+  .ghead:active{background:var(--line2)}
+  .ghead .gname{font-size:15.5px;font-weight:750;letter-spacing:-.01em;flex:1;min-width:0}
+  .ghead .gcount{font-size:12.5px;font-weight:650;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ghead .gcount.done{color:var(--ok)}
+  .chev{width:18px;height:18px;flex:0 0 auto;color:var(--ink3);transition:transform .22s ease}
+  .group.open .chev{transform:rotate(180deg)}
+  .gbody{display:none;padding:0 0 6px}
+  .group.open .gbody{display:block}
+
+  /* ---------- items ---------- */
+  .item{
+    position:relative;
+    display:flex;gap:12px;align-items:flex-start;
+    padding:13px 16px;margin:0 0 0;cursor:pointer;
+    border-top:1px solid var(--line2);
+    transition:background .15s ease;
+  }
+  .item:hover{background:var(--line2)}
+  .item[hidden]{display:none}
+  .item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .box{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;margin-top:1px;
+    border:2px solid #c3cad5;background:transparent;
+    display:grid;place-items:center;transition:background .15s ease,border-color .15s ease;
+  }
+  @media (prefers-color-scheme: dark){.box{border-color:#3b444f}}
+  .box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease;color:#fff}
+  .item input:checked + .box{background:var(--accent);border-color:var(--accent)}
+  .item input:checked + .box svg{opacity:1;transform:scale(1)}
+  .item input:focus-visible + .box{outline:3px solid var(--focus);outline-offset:2px}
+  .body{flex:1;min-width:0}
+  .t{display:block;font-size:15px;font-weight:650;line-height:1.42;letter-spacing:-.01em}
+  .how{display:block;font-size:12.8px;line-height:1.5;color:var(--ink2);margin-top:4px}
+  .item input:checked ~ .body .t{color:var(--ink3);opacity:.8;text-decoration:line-through;text-decoration-thickness:1px}
+  .badge{
+    display:inline-block;vertical-align:1px;
+    font-size:10.5px;font-weight:750;letter-spacing:.02em;
+    padding:2px 6px;border-radius:6px;margin-left:5px;line-height:1.5;
+  }
+  .badge.must{color:var(--must);background:var(--must-bg)}
+  .badge.rec{color:var(--rec);background:var(--rec-bg)}
+  .num{color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:700;margin-right:5px}
+
+  .empty{
+    display:none;text-align:center;color:var(--ink2);font-size:14px;
+    background:var(--card);border:1px dashed var(--line);border-radius:var(--r);
+    padding:34px 20px;margin-bottom:12px;
+  }
+  .empty.on{display:block}
+  .alldone{
+    display:none;align-items:center;gap:10px;
+    background:var(--ok-bg);border:1px solid var(--ok);
+    color:var(--ok);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;
+    font-size:14px;font-weight:700;
+  }
+  .alldone.on{display:flex}
+  .alldone svg{width:20px;height:20px;flex:0 0 auto}
+
+  /* ---------- rules / criteria ---------- */
+  section.block{margin-top:26px}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;padding:0 2px}
+  .sec-h h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0}
+  .sec-h .sub{font-size:12.5px;color:var(--ink3)}
+
+  .rules{display:grid;gap:8px}
+  .rule{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 15px;box-shadow:var(--shadow);
+  }
+  .rule .no{
+    flex:0 0 auto;width:26px;height:26px;border-radius:9px;
+    background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-size:12.5px;font-weight:800;
+  }
+  @media (prefers-color-scheme: dark){.rule .no{background:#eef1f5;color:#12151a}}
+  .rule .k{font-size:12px;font-weight:750;color:var(--ink3);letter-spacing:.01em}
+  .rule .v{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+  .rule .s{font-size:12.8px;color:var(--ink2);margin-top:3px}
+
+  .crit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .lead{font-size:13.5px;line-height:1.6;color:var(--ink2);margin:0;padding:15px 16px;border-bottom:1px solid var(--line2)}
+  .crow{border-top:1px solid var(--line2)}
+  .crow:first-of-type{border-top:0}
+  .crow > button{
+    display:flex;align-items:center;gap:10px;width:100%;
+    -webkit-appearance:none;appearance:none;background:none;border:0;
+    font:inherit;color:inherit;text-align:left;cursor:pointer;padding:13px 16px;
+  }
+  .crow > button:active{background:var(--line2)}
+  .crow .ck{flex:1;font-size:14.5px;font-weight:750}
+  .crow .cyn{font-size:11.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .crow.open .chev{transform:rotate(180deg)}
+  .crow .cbody{display:none;padding:0 16px 15px}
+  .crow.open .cbody{display:block}
+  .yn{display:flex;gap:9px;align-items:flex-start;font-size:13.2px;line-height:1.55;margin-top:8px}
+  .yn:first-child{margin-top:0}
+  .pill{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-top:2px;line-height:1.5}
+  .pill.ok{color:var(--ok);background:var(--ok-bg)}
+  .pill.no{color:var(--no);background:var(--no-bg)}
+  .tip{font-size:12.6px;color:var(--ink2);margin-top:10px;padding:9px 11px;background:var(--line2);border-radius:9px}
+  .tip b{color:var(--ink);font-weight:750}
+  .foot{
+    display:flex;gap:9px;align-items:flex-start;
+    font-size:13px;line-height:1.55;color:var(--ink);
+    padding:14px 16px;background:var(--line2);
+    border-top:1px solid var(--line2);
+  }
+  .foot svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--accent)}
+  .foot b{font-weight:750}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:30px;padding:0 2px 8px;text-align:center}
+  footer p{margin:0;font-size:12px;line-height:1.65;color:var(--ink3)}
+  footer .sep{margin:0 5px;opacity:.6}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,14px);
+    background:#12151a;color:#fff;font-size:13.5px;font-weight:650;
+    padding:11px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.28);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;
+    max-width:calc(100% - 40px);text-align:center;
+  }
+  @media (prefers-color-scheme: dark){.toast{background:#eef1f5;color:#12151a}}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:640px){
+    h1{font-size:31px}
+    .hero{padding:40px 0 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    .sticky,.hero-actions,.filters,.toast{display:none!important}
+    body{background:#fff}
+    .group,.rule,.crit{box-shadow:none;break-inside:avoid}
+    .gbody{display:block!important}
+    .cbody{display:block!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Delivery Inspection</span>
+    <h1>모델 Y 주니퍼 출고 검수
+      <span class="thin">출고 현장에서 하나씩, 24개 항목</span>
+    </h1>
+    <p class="meta">테슬라 모델 Y (주니퍼)<span class="dot">·</span>출고 현장에서 하나씩<span class="dot">·</span>필수 17<span class="dot">·</span>권장 7</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7L11 6"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7L13 18"/></svg>
+        링크 복사
+      </button>
+      <button class="btn" id="resetBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        체크 초기화
+      </button>
+    </div>
+  </header>
+
+  <div class="sticky" id="sticky">
+    <div class="prog">
+      <div class="prog-row">
+        <span class="prog-num"><b id="doneN">0</b> <span class="of">/ 24 완료</span></span>
+        <span class="prog-split" id="splitN">필수 0/17 · 권장 0/7</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="검수 진행률" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="barWrap">
+        <div class="bar-in" id="barIn"></div>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="항목 필터">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n" data-count="all">24</span></button>
+      <button class="chip" type="button" data-filter="must" aria-pressed="false">필수만 <span class="n" data-count="must">17</span></button>
+      <button class="chip" type="button" data-filter="rec" aria-pressed="false">권장만 <span class="n" data-count="rec">7</span></button>
+      <button class="chip" type="button" data-filter="todo" aria-pressed="false">남은 항목만 <span class="n" data-count="todo">24</span></button>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <div class="alldone" id="allDone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span>24개 항목을 모두 확인했어요. 결함이 보이면 아래 수칙대로 그 자리에서 접수하세요.</span>
+  </div>
+
+  <div class="empty" id="empty">이 필터에 남은 항목이 없어요.</div>
+
+  <section class="block" id="rules">
+    <div class="sec-h">
+      <h2>초기 결함 접수 수칙</h2>
+      <span class="sub">3가지</span>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <span class="no">1</span>
+        <span>
+          <span class="k">수칙 1 · 시공 전 촬영</span>
+          <span class="v">틴팅·PPF·블랙박스 전에 찍어야 무상</span>
+          <span class="s">시공한 부위는 무상 수리 대상에서 빠져요</span>
+        </span>
+      </div>
+      <div class="rule">
+        <span class="no">2</span>
+        <span>
+          <span class="k">수칙 2 · 당일 접수</span>
+          <span class="v">당일 24시간 · 100마일 이내 Tesla 앱</span>
+          <span class="s">인도장에서 또는 당일 밤까지 서비스 요청 등록</span>
+        </span>
+      </div>
+      <div class="rule">
+        <span class="no">3</span>
+        <span>
+          <span class="k">수칙 3 · 원근 촬영</span>
+          <span class="v">원거리 1~2m + 근접 2~3장 + 영상</span>
+          <span class="s">빛 반사각을 바꿔 결함 부위를 찍어야 승인율이 올라가요</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="criteria">
+    <div class="sec-h">
+      <h2>구분별 무상 수리 판정</h2>
+      <span class="sub">탭해서 기준 보기</span>
+    </div>
+    <div class="crit">
+      <p class="lead">인도 당일(24시간/100마일 이내) 접수해야 제조사 출고 결함으로 인정돼요. 아래는 ‘고쳐 주는 것’과 ‘안 되는 것’의 기준이에요.</p>
+
+      <div class="crow">
+        <button type="button" aria-expanded="false">
+          <span class="ck">도장</span><span class="cyn">고쳐 줌 / 안 됨</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cbody">
+          <div class="yn"><span class="pill ok">무상</span><span>도장 면 내부 이물질(먼지 뭉침), 페인트 흐름, 도색 누락</span></div>
+          <div class="yn"><span class="pill no">불가</span><span>미세 스월마크, 출고 후 생긴 스크래치·스톤칩</span></div>
+          <div class="tip"><b>확인 팁</b> 틴팅·PPF 전 태양광/LED 아래 각도를 달리해 촬영</div>
+        </div>
+      </div>
+
+      <div class="crow">
+        <button type="button" aria-expanded="false">
+          <span class="ck">유리</span><span class="cyn">고쳐 줌 / 안 됨</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cbody">
+          <div class="yn"><span class="pill ok">무상</span><span>유리 내부 이물질, 몰딩 마감 불량</span></div>
+          <div class="yn"><span class="pill no">불가</span><span>외부 충격에 의한 크랙·파손(인수 후 접수)</span></div>
+          <div class="tip"><b>확인 팁</b> 글래스 루프와 전면 유리 안팎을 확인하고 즉시 접수</div>
+        </div>
+      </div>
+
+      <div class="crow">
+        <button type="button" aria-expanded="false">
+          <span class="ck">실외 몰딩</span><span class="cyn">고쳐 줌 / 안 됨</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cbody">
+          <div class="yn"><span class="pill ok">무상</span><span>몰딩 장착 불량, 고정 핀 탈거</span></div>
+          <div class="yn"><span class="pill no">불가</span><span>외부 찍힘·파손</span></div>
+          <div class="tip"><b>확인 팁</b> 손으로 가볍게 눌러 들뜸 확인</div>
+        </div>
+      </div>
+
+      <div class="crow">
+        <button type="button" aria-expanded="false">
+          <span class="ck">실내 트림</span><span class="cyn">고쳐 줌 / 안 됨</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cbody">
+          <div class="yn"><span class="pill ok">무상</span><span>트림 장착 불량, 과도한 단차, 부품 누락</span></div>
+          <div class="yn"><span class="pill no">불가</span><span>단순 생활 오염, 가죽 자연 주름</span></div>
+          <div class="tip"><b>확인 팁</b> 시트 옆면과 하단 플라스틱 커버 결합 상태 확인</div>
+        </div>
+      </div>
+
+      <div class="crow">
+        <button type="button" aria-expanded="false">
+          <span class="ck">휠·타이어</span><span class="cyn">고쳐 줌 / 안 됨</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cbody">
+          <div class="yn"><span class="pill ok">무상</span><span>휠 커버 장착 불량, 출고 시 림 도장 불량</span></div>
+          <div class="yn"><span class="pill no">불가</span><span>주행 중 펑크, 편마모</span></div>
+          <div class="tip"><b>확인 팁</b> 출차 전 정차 상태에서 휠 4짝 전체 컷 + 근접 컷</div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H7l-3 3z"/></svg>
+        <span><b>접수 경로</b> · Tesla 앱 &gt; 정비/서비스 &gt; 서비스 요청 &gt; 외관/차체 &gt; 사진·영상 첨부 &gt; ‘신차 출고 검수 결함’ 명시</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>모델 Y 주니퍼 출고 검수용<span class="sep">·</span>체크 상태는 이 기기 브라우저에만 저장됩니다</p>
+    <p>개인정보 없이 공유할 수 있도록 만든 페이지예요<span class="sep">·</span>인도 조건은 테슬라 정책에 따라 달라질 수 있어요</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "tesla_juniper_checklist_v1";
+
+  var GROUPS = [
+    { name: "서류·지급품", items: [
+      { id: "i1", text: "차대번호(VIN) 및 명의 일치", how: "앞유리 하단 VIN 번호와 Tesla 앱·등록 서류상 VIN, 계약자 성명 일치 여부 확인", must: true },
+      { id: "i2", text: "기본 지급품 수령 확인", how: "비상 카드키 2장(B필러 태그 작동 테스트), J1772 완속 충전 어댑터, 견인 고리(Tow eye) 구비 확인", must: true },
+      { id: "i3", text: "Tesla 앱 및 스마트폰 키 연동", how: "스마트폰 블루투스 폰키(Phone Key) 등록, 원격 잠금/해제 및 수퍼차저 결제 카드 등록 확인", must: true },
+      { id: "i4", text: "초기 배터리 충전량(SOC)", how: "출고 시 배터리 잔량 확인 (장거리 이동 시 30~80% 이상 여부 및 경고 메시지 유무)", must: false }
+    ]},
+    { name: "외관·도장·단차", items: [
+      { id: "i5", text: "외관 도장 상태", how: "햇빛/조명 아래 측면 반사각으로 보닛, 도어, 펜더, 범퍼의 도장 티끌(먼지 뭉침), 페인트 흐름, 스크래치, 찍힘 확인", must: true },
+      { id: "i6", text: "전면 프렁크 & 후면 트렁크 단차", how: "좌우 틈새(패널 갭) 대칭 여부(4mm 이상 벌어짐 여부) 및 전동 개폐 작동·이음 확인", must: true },
+      { id: "i7", text: "4개 도어 패널 단차 및 개폐", how: "도어와 펜더 간 높이·간격 균일성, 문 여닫힘 강도 및 도어 힌지·하부 스크래치 확인", must: true },
+      { id: "i8", text: "충전 포트 도어 작동", how: "터치/앱으로 충전구 전동 개폐 작동, 내부 LED 점등, 고정 상태 확인", must: true },
+      { id: "i9", text: "차체 하부(언더바디) 긁힘", how: "스마트폰 플래시로 앞뒤 범퍼 하단 및 사이드 스커트 하부 운송 중 긁힘·파손 흔적 확인", must: false }
+    ]},
+    { name: "유리·램프·휠", items: [
+      { id: "i10", text: "전면·후면 유리 및 글래스 루프", how: "크랙, 돌빵, 유리 내부 이물질, 고무 몰딩 들뜸 및 마감 불량 확인 (시공 전 필수)", must: true },
+      { id: "i11", text: "외부 등화류 전체 점등", how: "헤드램프(로우/하이빔), 주간주행등, 방향지시등, 비상등, 브레이크등, 후진등, 번호판등 정상 점등 확인", must: true },
+      { id: "i12", text: "4개 휠 림 및 타이어 상태", how: "휠 림(또는 휠 커버) 긁힘·장착 불량, 타이어 측면 찢어짐/이물질, 밸브 캡 4개 장착 여부 확인", must: true },
+      { id: "i13", text: "사이드미러 및 와이퍼 작동", how: "사이드미러 전동 접힘·각도 조절 소음 여부, 와이퍼 작동 및 워셔액 정상 분사 확인", must: false }
+    ]},
+    { name: "실내·시트·트림", items: [
+      { id: "i14", text: "1열·2열 시트 상태", how: "가죽 오염, 찢김, 주름, 박음질(스티치) 불량 및 전동 시트 조절·2열 폴딩(리클라이닝) 작동 확인", must: true },
+      { id: "i15", text: "대시보드·도어트림·필러 마감", how: "대시보드, A/B/C 필러, 천장 헤드라이너 직물 들뜸, 긁힘, 얼룩, 조립 유격 확인", must: true },
+      { id: "i16", text: "스티어링 휠(핸들) 및 페달", how: "핸들 가죽 손상, 중앙 정렬 상태, 버튼·스크롤 휠 작동 및 액셀/브레이크 페달 마감 확인", must: false },
+      { id: "i17", text: "전 좌석 안전벨트 및 수납함", how: "5좌석 안전벨트 끝까지 당겨 잠금·복원 테스트, 글러브박스(터치 오픈) 및 센터콘솔 개폐 확인", must: false },
+      { id: "i18", text: "4개 창문 원터치 및 프레임리스 단차", how: "운전석 스위치로 4개 창문 끝까지 오르내림 작동 및 문 닫을 때 창문 자동 밀착 상태 확인", must: true }
+    ]},
+    { name: "스크린·전장·주행", items: [
+      { id: "i19", text: "중앙 터치스크린(및 후석 스크린)", how: "데드픽셀(불량화소), 터치 반응 속도, 스케치패드로 고스트 터치 여부 및 시스템 에러 알림 확인", must: true },
+      { id: "i20", text: "전후방·측면 카메라 화질", how: "후진 기어 및 카메라 앱 실행 시 전후측면 카메라 화면 정상 출력 및 왜곡·오염 여부 확인", must: true },
+      { id: "i21", text: "공조기(에어컨/히터) 및 시트 열선·통풍", how: "냉·난방 최대 출력 시 바람 세기, 히트펌프 이상 소음/악취, 전 좌석 열선 및 1열 통풍 기능 확인", must: true },
+      { id: "i22", text: "오디오 스피커 및 실내 조명", how: "사운드 밸런스/페이드 이동하며 모든 스피커 출력·잡음 테스트, 앰비언트 라이트·독서등 점등 확인", must: false },
+      { id: "i23", text: "무선 충전 패드 및 USB 포트", how: "1열 무선 충전 패드 좌우 스마트폰 충전 인식 및 콘솔·후석 USB-C 포트 작동 확인", must: false },
+      { id: "i24", text: "출발 전 저속 주행 및 제동 테스트", how: "인도장 출차 직전 D/R 기어 변속, 조향 유격, 브레이크 제동감, 하부 잡소리 여부 1차 확인", must: true }
+    ]}
+  ];
+
+  var ALL = [];
+  GROUPS.forEach(function(g){ g.items.forEach(function(it){ ALL.push(it); }); });
+  var TOTAL = ALL.length;
+  var TOTAL_MUST = ALL.filter(function(i){ return i.must; }).length;
+  var TOTAL_REC = TOTAL - TOTAL_MUST;
+  var TOTAL_REC_ = TOTAL_REC;
+
+  /* ---------- storage ---------- */
+  var memoryFallback = null;
+  function load(){
+    var raw = null;
+    try { raw = window.localStorage.getItem(STORE_KEY); } catch(e){ raw = memoryFallback; }
+    if (!raw && memoryFallback) raw = memoryFallback;
+    var obj = null;
+    try { obj = raw ? JSON.parse(raw) : null; } catch(e){ obj = null; }
+    if (!obj || typeof obj !== "object") obj = {};
+    if (!Array.isArray(obj.checked)) obj.checked = [];
+    if (!obj.groups || typeof obj.groups !== "object") obj.groups = {};
+    return obj;
+  }
+  function save(){
+    var raw = JSON.stringify(state);
+    memoryFallback = raw;
+    try { window.localStorage.setItem(STORE_KEY, raw); } catch(e){}
+  }
+  var state = load();
+  var known = {};
+  state.checked.forEach(function(id){ known[id] = true; });
+  state.checked = ALL.filter(function(it){ return known[it.id]; }).map(function(it){ return it.id; });
+
+  /* ---------- render ---------- */
+  var list = document.getElementById("list");
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
+
+  var num = 0;
+  var html = "";
+  GROUPS.forEach(function(g, gi){
+    var must = g.items.filter(function(i){ return i.must; }).length;
+    var open = state.groups[g.name] !== false;
+    html += '<section class="group' + (open ? " open" : "") + '" data-group="' + gi + '">';
+    html += '<button class="ghead" type="button" aria-expanded="' + (open ? "true" : "false") + '" data-ghead="' + gi + '">';
+    html += '<span class="gname">' + esc(g.name) + '</span>';
+    html += '<span class="gcount" data-gcount="' + gi + '">0 / ' + g.items.length + '</span>';
+    html += '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    html += '</button>';
+    html += '<div class="gbody">';
+    g.items.forEach(function(it){
+      num += 1;
+      html += '<label class="item" data-id="' + it.id + '" data-must="' + (it.must ? "1" : "0") + '">';
+      html += '<input type="checkbox" data-id="' + it.id + '" aria-label="' + esc(num + "번 " + it.text) + '">';
+      html += '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+      html += '<span class="body"><span class="t"><span class="num">' + num + '.</span>' + esc(it.text);
+      html += '<span class="badge ' + (it.must ? "must" : "rec") + '">' + (it.must ? "필수" : "권장") + '</span></span>';
+      html += '<span class="how">' + esc(it.how) + '</span></span>';
+      html += '</label>';
+    });
+    html += '</div></section>';
+  });
+  list.innerHTML = html;
+
+  var groups = [].slice.call(list.querySelectorAll(".group"));
+  var inputs = [].slice.call(list.querySelectorAll("input[type=checkbox]"));
+  var items = [].slice.call(list.querySelectorAll(".item"));
+  var doneN = document.getElementById("doneN");
+  var splitN = document.getElementById("splitN");
+  var barIn = document.getElementById("barIn");
+  var barWrap = document.getElementById("barWrap");
+  var allDone = document.getElementById("allDone");
+  var emptyEl = document.getElementById("empty");
+  var filter = "all";
+
+  inputs.forEach(function(inp){
+    inp.checked = state.checked.indexOf(inp.getAttribute("data-id")) !== -1;
+  });
+
+  function isDone(id){ return state.checked.indexOf(id) !== -1; }
+
+  function applyFilter(){
+    var shown = 0;
+    groups.forEach(function(gEl, gi){
+      var any = false;
+      [].slice.call(gEl.querySelectorAll(".item")).forEach(function(el){
+        var must = el.getAttribute("data-must") === "1";
+        var done = isDone(el.getAttribute("data-id"));
+        var ok = true;
+        if (filter === "must") ok = must;
+        else if (filter === "rec") ok = !must;
+        else if (filter === "todo") ok = !done;
+        el.hidden = !ok;
+        if (ok) any = true;
+      });
+      gEl.hidden = !any;
+      if (any) shown += 1;
+    });
+    emptyEl.classList.toggle("on", shown === 0);
+
+    var counts = { all: TOTAL, must: TOTAL_MUST, rec: TOTAL_REC_, todo: 0 };
+    ALL.forEach(function(it){ if (!isDone(it.id)) counts.todo += 1; });
+    var nums = document.querySelectorAll("[data-count]");
+    [].slice.call(nums).forEach(function(n){
+      var k = n.getAttribute("data-count");
+      n.textContent = String(counts[k]);
+    });
+  }
+
+  function render(){
+    var done = 0, mustDone = 0;
+    ALL.forEach(function(it){
+      if (!isDone(it.id)) return;
+      done += 1;
+      if (it.must) mustDone += 1;
+    });
+    doneN.textContent = String(done);
+    splitN.textContent = "필수 " + mustDone + "/" + TOTAL_MUST + " · 권장 " + (done - mustDone) + "/" + TOTAL_REC_;
+    var pct = Math.round(done / TOTAL * 100);
+    barIn.style.width = (done ? pct : 0) + "%";
+    barIn.classList.toggle("full", done === TOTAL);
+    barWrap.setAttribute("aria-valuenow", String(done));
+    allDone.classList.toggle("on", done === TOTAL);
+
+    groups.forEach(function(gEl, gi){
+      var its = [].slice.call(gEl.querySelectorAll(".item"));
+      var d = its.filter(function(el){ return isDone(el.getAttribute("data-id")); }).length;
+      var lab = gEl.querySelector("[data-gcount]");
+      lab.textContent = d + " / " + its.length;
+      lab.classList.toggle("done", d === its.length);
+    });
+    applyFilter();
+  }
+
+  inputs.forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var id = inp.getAttribute("data-id");
+      var idx = state.checked.indexOf(id);
+      if (inp.checked && idx === -1) state.checked.push(id);
+      if (!inp.checked && idx !== -1) state.checked.splice(idx, 1);
+      save();
+      render();
+    });
+  });
+
+  list.addEventListener("click", function(ev){
+    var head = ev.target.closest ? ev.target.closest("[data-ghead]") : null;
+    if (!head) return;
+    var gi = head.getAttribute("data-ghead");
+    var gEl = list.querySelector('.group[data-group="' + gi + '"]');
+    var open = !gEl.classList.contains("open");
+    gEl.classList.toggle("open", open);
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    state.groups[GROUPS[+gi].name] = open;
+    save();
+  });
+
+  [].slice.call(document.querySelectorAll(".chip")).forEach(function(ch){
+    ch.addEventListener("click", function(){
+      filter = ch.getAttribute("data-filter");
+      [].slice.call(document.querySelectorAll(".chip")).forEach(function(c){
+        c.setAttribute("aria-pressed", c === ch ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+
+  [].slice.call(document.querySelectorAll(".crow > button")).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var row = btn.parentNode;
+      var open = !row.classList.contains("open");
+      row.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- copy link ---------- */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var url = window.location.href.split("#")[0];
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? "링크를 복사했어요" : "주소창의 링크를 복사해 주세요");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ toast("링크를 복사했어요"); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- reset ---------- */
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if (!state.checked.length) { toast("아직 체크한 항목이 없어요"); return; }
+    if (!window.confirm("체크한 항목을 모두 지울까요? 되돌릴 수 없어요.")) return;
+    state.checked = [];
+    inputs.forEach(function(i){ i.checked = false; });
+    save();
+    render();
+    toast("체크를 초기화했어요");
+  });
+
+  /* ---------- sticky shadow ---------- */
+  var sticky = document.getElementById("sticky");
+  function onScroll(){ sticky.classList.toggle("stuck", window.pageYOffset > 72); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  render();
+})();
+</script>
+</body>
+</html>
