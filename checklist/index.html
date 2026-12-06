@@ -283,6 +283,79 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
+
+  /* Screen layout for hand-held inspection and desktop review. */
+  @media screen {
+    :root {
+      --hero-top:#223748;
+      --hero-bottom:#111b28;
+      --hero-text:#f8fafc;
+      --hero-muted:#c4d3e0;
+      --hero-line:#65788b;
+      --hero-accent:#b9deff;
+    }
+
+    .wrap {
+      max-width:940px;
+      padding-inline:max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    }
+
+    .hero {
+      margin:12px 0 8px;
+      padding:clamp(18px, 4vw, 40px);
+      color:var(--hero-text);
+      background:linear-gradient(145deg,var(--hero-top),var(--hero-bottom));
+      border:1px solid var(--hero-line);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero .kicker {
+      color:var(--hero-accent);
+      background:#142332;
+      border-color:var(--hero-line);
+    }
+
+    .hero .kicker::before {background:var(--hero-accent)}
+    .hero h1 {font-size:clamp(25px, 5vw, 42px)}
+    .hero h1 .thin,.hero .meta,.hero .meta .dot {color:var(--hero-muted)}
+    .hero .meta {line-height:1.65}
+    .hero-actions {gap:8px;margin-top:18px}
+    .hero .btn {min-height:44px;background:#263748;color:var(--hero-text);border-color:var(--hero-line)}
+    .hero .btn.primary {background:#f2f7ff;color:#182738;border-color:#f2f7ff}
+    .hero .btn:hover {border-color:#c7e2fb}
+    .hero .btn:focus-visible {outline:3px solid var(--hero-accent);outline-offset:3px}
+
+    .sticky {top:env(safe-area-inset-top, 0px)}
+    .prog {padding-top:12px}
+    .prog-num {font-size:16px}
+    .prog-num b {font-size:21px;color:var(--ink)}
+    .prog-split {color:var(--ink2)}
+    .bar {height:8px}
+    .filters {grid-template-columns:repeat(4,minmax(0,1fr))}
+    .chip {min-height:44px;font-size:13px}
+    .chip .n {color:var(--ink2)}
+    .chip[aria-pressed="true"] .n {color:inherit;opacity:.85}
+    .chip[data-filter="todo"] .cl {white-space:normal}
+    .ghead {min-height:54px}
+    .ghead .gname {font-size:16px}
+    .ghead .gcount {color:var(--ink2)}
+    .ghead .gcount.done {color:var(--ok)}
+    .item {min-height:62px;overflow-wrap:anywhere}
+    .t {font-size:16px;line-height:1.45}
+    .how,.rule .s {font-size:14px;line-height:1.6}
+    .crow > button {min-height:48px}
+    .yn,.tip {font-size:14px}
+  }
+
+  @media screen and (min-width:640px) {
+    .wrap {padding-inline:24px}
+    .hero {margin-top:24px}
+    .filters {gap:8px}
+    .chip {flex-direction:row;gap:8px;font-size:14px}
+    .ghead,.item {padding-inline:20px}
+  }
+
   @media print{
     .sticky,.hero-actions,.filters,.toast{display:none!important}
     body{background:#fff}
